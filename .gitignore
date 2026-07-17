@@ -1,0 +1,49 @@
+# --- Terraform ---
+
+# init ile provider/module cache'i oluşur, tekrar üretilebilir, repoya ait değil
+.terraform/
+
+# En kritik satır: state dosyaları altyapı + potansiyel secret bilgisi içerir,
+# repo PUBLIC olduğu için asla açıkta kalmamalı
+*.tfstate
+*.tfstate.*
+
+# Beklenmedik crash sonrası oluşan debug dökümü, geçici
+crash.log
+crash.*.log
+
+# Değişken DEĞERLERİ (şifre, private key vb. içerebilir) - şablon değil, gerçek veri
+*.tfvars
+*.tfvars.json
+
+# Lokal/kişisel kaynak override'ları, versiyon kontrolüne ait değil
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# State lock bilgisi: apply yarıda kesilirse tek kişi çalışırken de oluşabilir.
+# Satırın maliyeti sıfır, dosya hiç oluşmasa da zarar vermez - güvenli taraf.
+.terraform.tfstate.lock.info
+
+# CLI config - credential/plugin mirror ayarları içerebilir, makineye özel
+.terraformrc
+terraform.rc
+
+# --- Ansible ---
+
+# Controller'ın config/cache dizini, makineye özel, tekrar üretilebilir
+.ansible/
+
+# Başarısız playbook run sonrası oluşan retry dosyaları, geçici/debug amaçlı
+*.retry
+
+# --- Proje/kişisel notlar ---
+
+# Repo PUBLIC ama bu dosya kişisel/seyahat bilgisi gibi hassas planlama
+# notları içerebiliyor - lokal kalacak, repoya girmeyecek
+CLAUDE.md
+
+# NOT: Ansible Vault password file burada YOK.
+# Repo dışında (/Users/uee/Desktop/Umur/acme altında) tutulacak, absolute path ile
+# referanslanacak. Git bu dosyayı hiç görmeyecek - ignore satırına gerek yok.
